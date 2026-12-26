@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070B14" />
+    <meta
+      name="description"
+      content="ShieldStrike — Open-source, non-profit, zero-PII Android focus and digital recovery shield."
+    />
+    <title>ShieldStrike — شیلداسترایک</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #070b14;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent-a: #38bdf8;
+        --accent-b: #818cf8;
+        --teal: #2dd4bf;
+        --rose-a: #e11d48;
+        --rose-b: #fb7185;
+        --border: rgba(148, 163, 184, 0.14);
+        --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.02) 100%);
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background-color: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      html[lang="fa"] {
+        font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+      }
+
+      html[lang="fa"] * {
+        letter-spacing: 0 !important;
+      }
+
+      html[lang="en"] {
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .ltr {
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+
+      .page {
+        position: relative;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 24px 20px 64px;
+        overflow-x: clip;
+      }
+
+      .hero-halo {
+        position: absolute;
+        top: -90px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 560px;
+        height: 360px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(56, 189, 248, 0.14) 0%,
+          rgba(129, 140, 248, 0.08) 42%,
+          rgba(7, 11, 20, 0) 74%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 40px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.1rem;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        background: var(--glass);
+        border: 1px solid var(--border);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+
+      .lang-btn {
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--glass);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        transition: transform 140ms var(--ease-out), border-color 160ms var(--ease-out);
+      }
+
+      .lang-btn:hover {
+        border-color: rgba(56, 189, 248, 0.4);
+      }
+
+      .lang-btn:active {
+        transform: scale(0.97);
+      }
+
+      .hero {
+        text-align: center;
+        padding: 20px 0 40px;
+        max-width: 680px;
+        margin: 0 auto;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--glass);
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        margin-bottom: 20px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--teal);
+        box-shadow: 0 0 10px rgba(45, 212, 191, 0.65);
+      }
+
+      h1 {
+        margin: 0 0 14px;
+        font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+        line-height: 1.32;
+        font-weight: 800;
+        background: linear-gradient(135deg, #ffffff 15%, var(--accent-a) 68%, var(--accent-b) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .lead {
+        margin: 0 auto 28px;
+        color: var(--muted);
+        font-size: 1.02rem;
+        line-height: 1.8;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .btn {
+        min-height: 48px;
+        padding: 0 22px;
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: transform 140ms var(--ease-out), border-color 160ms var(--ease-out);
+      }
+
+      .btn:active {
+        transform: scale(0.97);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      }
+
+      .btn-secondary {
+        background: var(--glass);
+        color: var(--text);
+        border: 1px solid var(--border);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+
+      .btn-secondary:hover {
+        border-color: rgba(148, 163, 184, 0.35);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+
+      .card {
+        padding: 22px;
+        border-radius: 20px;
+        background: var(--glass);
+        border: 1px solid var(--border);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 1.05rem;
+        line-height: 1.4;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.75;
+      }
+
+      .meta-card {
+        margin-top: 20px;
+        padding: 18px 22px;
+        border-radius: 20px;
+        background: var(--glass);
+        border: 1px solid var(--border);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+      }
+
+      .meta-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .meta-label {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .meta-value {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text);
+        word-break: break-all;
+      }
+
+      .meta-value a {
+        color: var(--accent-a);
+      }
+
+      footer {
+        margin-top: 44px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .footer-links a:hover {
+        color: var(--text);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="hero-halo" aria-hidden="true"></div>
+      <div class="content">
+        <header>
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 3L4.5 6.2V11.8C4.5 16.5 7.7 20.5 12 21.8C16.3 20.5 19.5 16.5 19.5 11.8V6.2L12 3Z"
+                  stroke="#38BDF8"
+                  stroke-width="1.9"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M9 12.2L11.1 14.3L15.4 9.8"
+                  stroke="#2DD4BF"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span data-i18n="brand">شیلداسترایک</span>
+          </div>
+
+          <button type="button" id="langToggle" class="lang-btn">English</button>
+        </header>
+
+        <main>
+          <section class="hero">
+            <div class="status-pill">
+              <span class="dot" aria-hidden="true"></span>
+              <span data-i18n="pill">متن‌باز · رایگان برای همیشه · بدون جمع‌آوری داده شخصی</span>
+            </div>
+
+            <h1 data-i18n="headline">سپر محرمانه تمرکز و پاکی برای اندروید</h1>
+
+            <p class="lead" data-i18n="lead">
+              شیلداسترایک یک ابزار متن‌باز و غیرانتفاعی برای اندروید است که به جای تکیه صرف بر اراده
+              لحظه‌ای، با ایجاد لایه محافظ روی دستگاه، قفل تنظیمات و حریم خصوصی کامل به ثبات و آرامش
+              ذهنی کمک می‌کند.
+            </p>
+
+            <div class="actions">
+              <a id="releasesLink" class="btn btn-primary" href="https://github.com/shieldstrike-app/shieldstrike/releases">
+                <span data-i18n="ctaDownload">دانلود نسخه اندروید (GitHub Releases)</span>
+              </a>
+              <a id="repoLink" class="btn btn-secondary" href="https://github.com/shieldstrike-app/shieldstrike">
+                <span data-i18n="ctaSource">مشاهده سورس‌کد در GitHub</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="grid" aria-label="Core Features">
+            <article class="card">
+              <h2 data-i18n="f1Title">محافظت تماماً روی دستگاه</h2>
+              <p data-i18n="f1Desc">
+                بررسی آدرس‌ها در مرورگرها و WebViewها، مسدودسازی حالت ناشناس و محافظت ضدحذف بدون
+                نیاز به VPN و کاملاً آفلاین روی گوشی اجرا می‌شود.
+              </p>
+            </article>
+
+            <article class="card">
+              <h2 data-i18n="f2Title">حریم خصوصی واقعی (Zero-PII)</h2>
+              <p data-i18n="f2Desc">
+                بدون حساب کاربری، بدون ثبت IP، بدون ایمیل و بدون ارسال تاریخچه مرورگر. سورس کامل
+                کلاینت و سرور به صورت شفاف برای بررسی عمومی منتشر می‌شود.
+              </p>
+            </article>
+
+            <article class="card">
+              <h2 data-i18n="f3Title">قفل محافظ و پروتکل اضطراری</h2>
+              <p data-i18n="f3Desc">
+                قفل متن تصادفی، قفل زمانی دقیق و پروتکل ۳ دقیقه‌ای تنفس و کنترل وسوسه برای عبور آرام
+                از لحظات حساس، با ظاهر محرمانه و قابل تغییر.
+              </p>
+            </article>
+          </section>
+
+          <section class="meta-card" aria-label="Technical Metadata">
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="mAppId">شناسه بسته اندروید</span>
+              <span class="meta-value ltr">io.github.shieldstrike.app</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="mApi">نشانی API (بدون لاگ IP)</span>
+              <span class="meta-value ltr">
+                <a href="https://shieldstrike.is-a.dev/v1/health">https://shieldstrike.is-a.dev</a>
+              </span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="mDiscovery">فایل کشف نشانی (Fallback)</span>
+              <span class="meta-value ltr">
+                <a href="./endpoints.json">endpoints.json</a>
+              </span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="mLicense">مدل و لایسنس</span>
+              <span class="meta-value" data-i18n="mLicenseVal">MIT · متن‌باز و غیرانتفاعی</span>
+            </div>
+          </section>
+        </main>
+
+        <footer>
+          <span data-i18n="footerCopy">ساخته‌شده به عنوان پروژه عمومی متن‌باز — ShieldStrike</span>
+          <div class="footer-links">
+            <a id="privacyLink" href="https://github.com/shieldstrike-app/shieldstrike/blob/main/docs/PRIVACY-ARCHITECTURE.md" data-i18n="linkPrivacy">معماری حریم خصوصی</a>
+            <a href="./endpoints.json" class="ltr">endpoints.json</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      const COPY = {
+        fa: {
+          dir: "rtl",
+          toggle: "English",
+          brand: "شیلداسترایک",
+          pill: "متن‌باز · رایگان برای همیشه · بدون جمع‌آوری داده شخصی",
+          headline: "سپر محرمانه تمرکز و پاکی برای اندروید",
+          lead: "شیلداسترایک یک ابزار متن‌باز و غیرانتفاعی برای اندروید است که به جای تکیه صرف بر اراده لحظه‌ای، با ایجاد لایه محافظ روی دستگاه، قفل تنظیمات و حریم خصوصی کامل به ثبات و آرامش ذهنی کمک می‌کند.",
+          ctaDownload: "دانلود نسخه اندروید (GitHub Releases)",
+          ctaSource: "مشاهده سورس‌کد در GitHub",
+          f1Title: "محافظت تماماً روی دستگاه",
+          f1Desc: "بررسی آدرس‌ها در مرورگرها و WebViewها، مسدودسازی حالت ناشناس و محافظت ضدحذف بدون نیاز به VPN و کاملاً آفلاین روی گوشی اجرا می‌شود.",
+          f2Title: "حریم خصوصی واقعی (Zero-PII)",
+          f2Desc: "بدون حساب کاربری، بدون ثبت IP، بدون ایمیل و بدون ارسال تاریخچه مرورگر. سورس کامل کلاینت و سرور به صورت شفاف برای بررسی عمومی منتشر می‌شود.",
+          f3Title: "قفل محافظ و پروتکل اضطراری",
+          f3Desc: "قفل متن تصادفی، قفل زمانی دقیق و پروتکل ۳ دقیقه‌ای تنفس و کنترل وسوسه برای عبور آرام از لحظات حساس، با ظاهر محرمانه و قابل تغییر.",
+          mAppId: "شناسه بسته اندروید",
+          mApi: "نشانی API (بدون لاگ IP)",
+          mDiscovery: "فایل کشف نشانی (Fallback)",
+          mLicense: "مدل و لایسنس",
+          mLicenseVal: "MIT · متن‌باز و غیرانتفاعی",
+          footerCopy: "ساخته‌شده به عنوان پروژه عمومی متن‌باز — ShieldStrike",
+          linkPrivacy: "معماری حریم خصوصی",
+        },
+        en: {
+          dir: "ltr",
+          toggle: "فارسی",
+          brand: "ShieldStrike",
+          pill: "Open Source · Free Forever · Zero-PII Privacy",
+          headline: "Discreet Focus & Recovery Shield for Android",
+          lead: "ShieldStrike is a non-profit, open-source Android companion that replaces moment-to-moment willpower with calm on-device protection, tamper-resistant settings locks, and strict zero-PII privacy.",
+          ctaDownload: "Download Android APK (GitHub Releases)",
+          ctaSource: "View Source on GitHub",
+          f1Title: "100% On-Device Protection",
+          f1Desc: "Browser and in-app WebView filtering, incognito blocking, and anti-uninstall protection run locally on Android without requiring a VPN.",
+          f2Title: "Strict Zero-PII Architecture",
+          f2Desc: "No user accounts, no IP logging, no personal identifiers, and no browsing history ever leaves your device. Fully auditable open-source codebase.",
+          f3Title: "Friction Locks & Panic Protocol",
+          f3Desc: "Random-character friction lock, strict time lock, and a calm 3-minute breathing protocol designed for high-urge moments, with optional stealth disguise.",
+          mAppId: "Android Package ID",
+          mApi: "API Origin (Zero-IP-Log)",
+          mDiscovery: "Fallback Discovery",
+          mLicense: "License & Model",
+          mLicenseVal: "MIT · Open Source & Non-Profit",
+          footerCopy: "Built as a public-benefit FOSS project — ShieldStrike",
+          linkPrivacy: "Privacy Architecture",
+        },
+      };
+
+      // Auto-resolve GitHub org name when served from <org>.github.io
+      (function syncOrgLinks() {
+        const host = window.location.hostname;
+        if (host.endsWith(".github.io")) {
+          const org = host.replace(/\.github\.io$/i, "");
+          if (org) {
+            const base = "https://github.com/" + org + "/shieldstrike";
+            document.getElementById("repoLink").href = base;
+            document.getElementById("releasesLink").href = base + "/releases";
+            document.getElementById("privacyLink").href =
+              base + "/blob/main/docs/PRIVACY-ARCHITECTURE.md";
+          }
+        }
+      })();
+
+      let currentLang = "fa";
+      const toggleBtn = document.getElementById("langToggle");
+
+      function applyLang(lang) {
+        currentLang = lang;
+        const dict = COPY[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = dict.dir;
+        toggleBtn.textContent = dict.toggle;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        applyLang(currentLang === "fa" ? "en" : "fa");
+      });
+    </script>
+  </body>
+</html>
